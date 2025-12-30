@@ -1,0 +1,176 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/flexboxes.css">
+    <link rel="stylesheet" href="assets/nav.css">
+    <link rel="stylesheet" href="assets/typography.css">
+    <style>
+      .footer-link {
+            text-decoration: none;
+            position: absolute;
+            bottom: 10px;
+        }
+
+        .image {
+            width: 800px;
+            display: block;
+            margin-top: 30px;
+            margin-left: 0px;
+            margin-right: auto;
+        }
+
+               .back-arrow {
+        font-size: 35px;
+        cursor: pointer;
+        position: fixed;
+        left: 100px;
+        top: 5%;
+        transform: translate(-50%);
+        transition: transform 0.3s ease;
+       }
+
+       .next-arrow {
+        font-size: 35px;
+        cursor: pointer;
+        position: fixed;
+        right: 100px;
+        top: 5%;
+        transform: translate(50%);
+        transition: transform 0.3s ease;
+        color: white;
+    }
+
+    .back-arrow, .next-arrow{
+        text-decoration: none;
+    }
+
+    .next-arrow:hover, .back-arrow:hover {
+        color: white;
+        transform: scale(1.1);
+        transition: transform 0.3s ease;
+    }
+
+    .titletje {
+        font-size: 74px;
+        font-family: 'Oswald', Arial, sans-serif;
+        margin-bottom: 20px;
+    }
+
+    .textsten {
+        font-size: 24px;
+        font-family: "Oswald", Arial, sans-serif;
+        margin-top: 40px;
+        color: white;
+    }
+        </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">
+
+         
+        </div>
+       
+        <div>
+                        <ul class="vertical-buttons">
+                            <a class="back-arrow" href="javascript:window.history.back();">🡸</a>
+                                  <p href="title" class="titletje">Week 2</p>
+                                <header class="top-nav">
+  <p class="naam">Nikky Geerts GDM2</p>
+  
+          <a href="week3.html" class="next-arrow">🡺</a>
+          
+
+               <div class="hero">
+   
+</nav>
+           
+
+        </div>
+</div>
+        
+         <div class="tekstbox" style="font-family: Oswald, sans-serif; color: white; margin-top: 40px;">
+          In week 2 werkte ik mijn schetsontwerpen verder uit in mijn schetsboek. Ik experimenteerde met verschillende kleuren zoals; geel, blauw en rood, waarbij de nadruk lag op de compositie en kleurharmonie. Pas daarna zou ik, op basis van deze basis, verschillende variaties gaan maken in Figma. Ik heb speciaal gekozen voor nog geen lettertype te kiezen omdat ik eerst de lay-out en kleuren wilde vastleggen voordat ik me op typografie richtte.
+
+          
+
+    </div>
+    <img src="kleur variaties.jpg" class="image"> 
+
+    
+<script>
+  const img = document.querySelector(".image");
+  let zoomed = false;
+  let isDragging = false;
+  let startX, startY;
+  let offsetX = 0, offsetY = 0;
+
+  img.style.cursor = "zoom-in";
+  img.style.transition = "transform 0.2s ease";
+  img.style.transformOrigin = "center center";
+
+  img.addEventListener("click", function (e) {
+    if (isDragging) return; 
+
+    const rect = img.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+    if (!zoomed) {
+      img.style.transformOrigin = `${x}% ${y}%`;
+      img.style.transform = `scale(5) translate(0px, 0px)`;
+      img.style.cursor = "grab";
+      zoomed = true;
+      offsetX = 0;
+      offsetY = 0;
+    } else {
+      img.style.transform = "scale(1) translate(0px, 0px)";
+      img.style.transformOrigin = "center center";
+      img.style.cursor = "zoom-in";
+      zoomed = false;
+    }
+  });
+
+  img.addEventListener("mousedown", function (e) {
+    if (!zoomed) return;
+
+    isDragging = true;
+    img.style.cursor = "grabbing";
+    img.style.transition = "none";
+
+    startX = e.clientX - offsetX;
+    startY = e.clientY - offsetY;
+  });
+
+  window.addEventListener("mousemove", function (e) {
+    if (!isDragging) return;
+
+    offsetX = e.clientX - startX;
+    offsetY = e.clientY - startY;
+
+    img.style.transform = `scale(5) translate(${offsetX}px, ${offsetY}px)`;
+  });
+
+  window.addEventListener("mouseup", function () {
+    if (!isDragging) return;
+
+    isDragging = false;
+    img.style.cursor = "grab";
+    img.style.transition = "transform 0.2s ease";
+  });
+</script>
+
+   
+
+
+
+
+
+
+
+</body>
+</html>

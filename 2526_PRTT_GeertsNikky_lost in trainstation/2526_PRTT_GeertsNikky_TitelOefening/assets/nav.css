@@ -1,0 +1,71 @@
+/* Navigation */
+
+.vertical-buttons {
+    font-family: 'Montserrat';
+    text-transform: uppercase;
+    font-weight: bold;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column; /* stack vertically */
+    gap: 10px; /* space between buttons */
+}
+
+.vertical-buttons li a {
+    display: block;           /* makes the entire link clickable */
+    padding: 0px 0px;
+    background-color: inherit;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 6px;
+    text-align: left;
+    font-size: 4em;
+}
+
+.vertical-buttons li a:hover {
+    text-decoration: underline;
+}
+.week-nav {
+    position: relative;
+    margin: 30px 0;
+}
+
+/* hamburger icoon */
+.hamburger {
+    width: fit-content;
+    background: linear-gradient(90deg, #FFD166 0%, #FB8B24 100%);
+    color: #0064A6;
+    font-size: 2rem;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Oswald', Arial, sans-serif;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+}
+
+/* verborgen menu */
+.week-menu {
+    display: none;
+    margin-top: 12px;
+    background: linear-gradient(90deg, #FFD166 0%, #FB8B24 100%);
+    border-radius: 12px;
+    padding: 12px;
+    width: fit-content;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+.week-menu a {
+    display: block;
+    color: #0064A6;
+    text-decoration: none;
+    font-family: 'Oswald', Arial, sans-serif;
+    font-weight: 700;
+    padding: 8px 20px;
+}
+
+.week-menu a:hover {
+    background: rgba(255,255,255,0.3);
+    border-radius: 8px;
+}
